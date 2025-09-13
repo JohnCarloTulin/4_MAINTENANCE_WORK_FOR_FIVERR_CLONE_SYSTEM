@@ -10,10 +10,16 @@ class Offer extends Database {
         return $this->executeNonQuery($sql, [$user_id, $description, $proposal_id]);
     }
 
-    /* Added */
+    /* Check if offer exist in a certain proposal*/
     public function checkIfOfferExist($user_id, $proposal_id) {
+
+        /* Count the offer on a specific proposal and user*/
         $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM offers WHERE user_id = ? AND proposal_id = ?");
+        
+        /* Execute SQL command */
         $stmt->execute([$user_id, $proposal_id]);
+
+        /* If there is an offer, it is true */
         return $stmt->fetchColumn() > 0;
     }
 
